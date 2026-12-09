@@ -18,7 +18,9 @@
 
 .title {
   margin: 0 8px 24px;
-  font-size: 20px;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -31,10 +33,11 @@
 .menuItem {
   border: 0;
   background: transparent;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: var(--radius);
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
 }
@@ -45,7 +48,7 @@
 }
 
 .menuItemActive {
-  background: var(--surface-muted);
+  background: var(--surface-soft);
   color: var(--text);
   font-weight: 600;
 }
@@ -88,10 +91,10 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px;
+  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .dashWide {
@@ -100,7 +103,9 @@
 
 .dashTitle {
   margin: 0;
-  font-size: 17px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.18px;
 }
 
 .dashSub {
@@ -124,6 +129,7 @@
 
 .dashCounts strong {
   font-size: 28px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
@@ -190,23 +196,29 @@
 .periodLabel {
   margin: 0;
   min-width: 0;
+  font-size: 20px;
   font-weight: 600;
+  letter-spacing: -0.18px;
   font-variant-numeric: tabular-nums;
 }
 
 .navButton,
 .currentButton {
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  margin-left: 4px;
+  padding: 6px 14px;
+  border: 1px solid var(--text);
+  border-radius: var(--radius);
   background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .navButton {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   padding: 0;
+  border-radius: 50%;
+  background: var(--surface-strong);
   font-size: 18px;
   line-height: 1;
 }
@@ -219,7 +231,7 @@
 
 .navButton:hover:not(:disabled),
 .currentButton:hover:not(:disabled) {
-  background: var(--surface-muted);
+  background: var(--surface-soft);
 }
 
 .navButton:disabled,
@@ -238,10 +250,17 @@
 .addInput {
   flex: 1;
   min-width: 0;
-  padding: 10px 14px;
+  height: 48px;
+  padding: 0 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.addInput:focus-visible {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
+  outline: none;
 }
 
 .addInput::placeholder {
@@ -249,17 +268,22 @@
 }
 
 .addButton {
-  padding: 10px 20px;
+  height: 48px;
+  padding: 0 24px;
   border: 0;
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--accent-contrast);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
+.addButton:active:not(:disabled) {
+  background: var(--accent-active);
+}
+
 .addButton:disabled {
-  opacity: 0.45;
+  background: var(--accent-disabled);
   cursor: not-allowed;
 }
 
@@ -278,8 +302,8 @@
 }
 
 .column {
-  background: var(--surface-muted);
-  border-radius: var(--radius);
+  background: var(--surface-soft);
+  border-radius: var(--radius-md);
   padding: 12px;
   min-height: 140px;
 }
@@ -295,7 +319,6 @@
   margin: 0;
   font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.02em;
   text-transform: lowercase;
 }
 
@@ -307,6 +330,7 @@
   background: var(--surface);
   color: var(--text-muted);
   font-size: 12px;
+  font-weight: 700;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -343,11 +367,15 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 8px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: var(--shadow);
+  border-radius: var(--radius-md);
+  transition: box-shadow 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-float);
 }
 
 .card[aria-busy="true"] {
@@ -369,7 +397,7 @@
   flex: 1;
   min-width: 0;
   padding: 2px 6px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--text);
   border-radius: 6px;
   background: var(--surface);
 }
@@ -433,11 +461,11 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   background: var(--text);
   color: var(--bg);
   border-radius: var(--radius);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+  box-shadow: var(--shadow-float);
 }
 
 .toastError {
@@ -495,22 +523,22 @@
 }
 
 .overlay {
-  box-shadow: 0 10px 28px rgb(0 0 0 / 22%);
+  box-shadow: var(--shadow-float);
   cursor: grabbing;
 }
 
 .columnOver {
-  outline: 2px dashed var(--accent);
+  outline: 2px dashed var(--text);
   outline-offset: -2px;
 }
 
 /* weekly progress */
 .progress {
   margin-bottom: 20px;
-  padding: 14px 16px;
+  padding: 16px 24px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
 }
 
 .progressHead {
@@ -539,13 +567,13 @@
 .progressTrack {
   height: 8px;
   overflow: hidden;
-  background: var(--surface-muted);
+  background: var(--surface-strong);
   border-radius: 999px;
 }
 
 .progressFill {
   height: 100%;
-  background: var(--done);
+  background: var(--accent);
   border-radius: 999px;
   transition: width 0.25s ease;
 }
@@ -585,7 +613,7 @@
   max-width: 100%;
   padding: 2px 8px;
   border-radius: 999px;
-  background: var(--surface-muted);
+  background: var(--surface-strong);
   color: var(--text-muted);
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -645,7 +673,7 @@
 
 .avatar {
   border-radius: 50%;
-  background: var(--surface-muted);
+  background: var(--surface-strong);
   flex: none;
 }
 
@@ -658,24 +686,24 @@
 }
 
 .logoutButton {
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
-  padding: 6px 10px;
+  border: 1px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
   border-radius: var(--radius);
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .logoutButton:hover:not(:disabled) {
-  background: var(--surface-muted);
-  color: var(--text);
+  background: var(--surface-soft);
 }
 
 .userError {
   margin: 0;
-  font-size: 12px;
-  color: #b42318;
+  font-size: 13px;
+  color: var(--danger);
 }
 
 .loginPage {
@@ -690,7 +718,8 @@
   padding: 32px 28px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -708,26 +737,29 @@
 
 .loginError {
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: var(--radius);
-  background: #fef3f2;
-  color: #b42318;
+  background: var(--danger-bg);
+  color: var(--danger);
   font-size: 14px;
 }
 
 .loginButton {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
   border: 0;
-  padding: 12px 16px;
   border-radius: var(--radius);
-  background: #24292f;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
 }
 
-.loginButton:hover {
-  background: #1b1f23;
+.loginButton:active {
+  background: var(--accent-active);
 }

@@ -1,36 +1,44 @@
+/*
+ * Visual language: a white canvas, near-black ink, and a single accent (Rausch red) kept for
+ * primary actions. Soft shapes (8px controls, 14px cards, pills), one shadow tier, hairline borders.
+ */
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --surface-muted: #eceef2;
-  --border: #dde0e6;
-  --text: #1a1d24;
-  --text-muted: #626a78;
-  --accent: #3b5bdb;
-  --accent-contrast: #ffffff;
-  --danger: #c92a2a;
-  --todo: #8b93a1;
-  --doing: #e8890c;
-  --done: #2f9e5f;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgb(16 24 40 / 6%);
-}
+  color-scheme: light;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12141a;
-    --surface: #1b1e26;
-    --surface-muted: #262a35;
-    --border: #2f3441;
-    --text: #eceef3;
-    --text-muted: #9aa3b2;
-    --accent: #7c93ff;
-    --accent-contrast: #12141a;
-    --danger: #ff8787;
-    --todo: #7f8797;
-    --doing: #f5a742;
-    --done: #51cf86;
-    --shadow: none;
-  }
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f7f7f7;
+  --surface-muted: #f7f7f7;
+  --surface-strong: #f2f2f2;
+
+  --border: #dddddd;
+  --border-soft: #ebebeb;
+  --border-strong: #c1c1c1;
+
+  --text: #222222;
+  --text-body: #3f3f3f;
+  --text-muted: #6a6a6a;
+  --text-faint: #929292;
+
+  --accent: #ff385c;
+  --accent-active: #e00b41;
+  --accent-disabled: #ffd1da;
+  --accent-contrast: #ffffff;
+  --danger: #c13515;
+  --danger-bg: #fff4f1;
+
+  /* Column dots: quiet -> ink -> accent as work moves toward done. */
+  --todo: #929292;
+  --doing: #222222;
+  --done: #ff385c;
+
+  --radius: 8px;
+  --radius-md: 14px;
+  --radius-xl: 32px;
+
+  /* The only elevation in the system: hovered cards, floating toasts, the dragged card. */
+  --shadow-float:
+    rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
 }
 
 * {
@@ -48,20 +56,21 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family:
-    var(--font-geist-sans), "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui,
-    sans-serif;
-  font-size: 15px;
+    "Airbnb Cereal VF", Circular, var(--font-sans), "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", -apple-system, system-ui, Roboto, "Helvetica Neue", sans-serif;
+  font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
   color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
